@@ -1,0 +1,80 @@
+export const stages = [
+  [
+    'Основы Java',
+    'Фундамент, на котором строится всё',
+    18,
+    `Установить JDK 25 LTS и IntelliJ IDEA|JDK, JRE, JVM — различия|Компиляция и выполнение Java-программы|Структура программы, main, пакеты, import|Примитивные типы данных|Ссылочные типы и null|Переменные, final, области видимости|Операторы и приведение типов|Условные операторы if, else, switch|Циклы for, while, do-while|Методы, параметры и возвращаемые значения|Перегрузка методов|Массивы и многомерные массивы|String и StringBuilder|Классы-обёртки, autoboxing, unboxing|BigDecimal и точные вычисления|Решить 20–30 алгоритмических задач|Практика: консольный калькулятор с обработкой ошибок`,
+  ],
+  [
+    'Объектно-ориентированное программирование',
+    'От отдельных классов к продуманной модели',
+    12,
+    `Классы, объекты, поля и методы|Конструкторы и this|Инкапсуляция|Наследование и super|Полиморфизм|Абстрактные классы|Интерфейсы|Модификаторы доступа|static и final|Переопределение методов|equals() и hashCode()|toString()|enum и record|Композиция и агрегация|Принципы SOLID|Практика: консольная система управления библиотекой|Контроль: объяснить выбор интерфейса, наследования или композиции`,
+  ],
+  [
+    'Collections Framework и Generics',
+    'Выбирай структуры данных осознанно',
+    0,
+    `List, Set, Queue, Deque, Map|ArrayList и LinkedList|HashSet и TreeSet|HashMap и TreeMap|Внутреннее устройство HashMap|Iterable и Iterator|Comparable и Comparator|Generics: параметризованные классы и методы|Ограничения типов: extends, super|Wildcards и PECS|Сложность операций: Big O|Практика: собственная упрощённая коллекция|Контроль: самостоятельно выбирать структуру данных`,
+  ],
+  [
+    'Java Core — углубление',
+    'Выразительный код и работа с данными',
+    0,
+    `Checked и unchecked exceptions|Собственные исключения|try-catch-finally и try-with-resources|Лямбда-выражения|Функциональные интерфейсы|Method references|Stream API: map, filter, flatMap, reduce, collect|Optional|API даты и времени java.time|Работа с файлами: Path, Files, NIO|Сериализация JSON с Jackson|Аннотации и Reflection API|var, pattern matching, современный switch|Практика: обработчик заказов из JSON-файлов|Контроль: задачи на Collections и Stream API без подсказок`,
+  ],
+  [
+    'JVM и многопоточность',
+    'Понимай, что происходит под капотом',
+    0,
+    `Stack и Heap|Передача параметров и семантика ссылок|Garbage Collector|ClassLoader и загрузка классов|Bytecode и JIT-компиляция|Создание потоков|Runnable, Callable, Future|Race conditions и thread safety|synchronized и volatile|Java Memory Model и happens-before|Deadlock|ExecutorService|CompletableFuture|Concurrent Collections|Virtual Threads|Практика: многопоточный обработчик задач|Контроль: объяснить concurrency и parallelism`,
+  ],
+  [
+    'Инструменты и тестирование',
+    'Уверенность в каждом изменении',
+    0,
+    `Maven: pom.xml, зависимости, lifecycle|Структура Maven-проекта|Отладчик IntelliJ IDEA|JUnit: unit-тесты|Mockito: mocks, stubs, verify|Parameterized Tests|Тестирование исключений|Логирование через SLF4J|Git и Git workflow|Практика: покрыть предыдущий проект тестами|Контроль: сборка и тестирование из терминала`,
+  ],
+  [
+    'SQL и PostgreSQL',
+    'Надёжное хранение и доступ к данным',
+    0,
+    `Реляционная модель данных|Первичные и внешние ключи|SELECT, INSERT, UPDATE, DELETE|WHERE, ORDER BY, GROUP BY, HAVING|JOIN и его разновидности|Подзапросы и CTE|Индексы и EXPLAIN ANALYZE|Нормализация баз данных|Транзакции и ACID|Уровни изоляции транзакций|Блокировки и конкурентные обновления|JDBC и PreparedStatement|Connection Pool|Практика: PostgreSQL для системы заказов|Контроль: сложный SQL-запрос с несколькими JOIN`,
+  ],
+  [
+    'Spring Framework и Spring Boot',
+    'От Java-кода к полноценному backend',
+    0,
+    `IoC и Dependency Injection|Spring Container и ApplicationContext|Создание и жизненный цикл Spring Beans|@Component, @Service, @Repository|@Configuration и @Bean|Constructor Injection|Конфигурация Spring Boot|Profiles и переменные окружения|Spring MVC|@RestController и @RequestMapping|@GetMapping, @PostMapping, @PutMapping, @DeleteMapping|DTO и разделение API/доменной модели|Валидация через Bean Validation|@ControllerAdvice и обработка ошибок|Пагинация, фильтрация, сортировка|Spring Data JPA|Entity, Repository, Hibernate|Связи One-to-Many и Many-to-One|Lazy/Eager loading и проблема N+1|@Transactional|Миграции БД через Flyway|Практика: REST API управления задачами|Контроль: создать приложение без пошагового руководства`,
+  ],
+  [
+    'Backend Security и тестирование API',
+    'Безопасность как часть архитектуры',
+    0,
+    `HTTP: методы, статусы, заголовки|REST API и идемпотентность|Cookies, Sessions, JWT|Authentication и Authorization|Spring Security и Security Filter Chain|Хеширование паролей|Ролевая модель доступа|OAuth 2.0 и OpenID Connect|CORS, CSRF, SQL Injection|Unit-тестирование сервисов|Integration Tests|Testcontainers с PostgreSQL|MockMvc и тестирование контроллеров|Практика: регистрация, вход и роли в REST API|Контроль: автоматические тесты защищённых endpoints`,
+  ],
+  [
+    'Production и архитектура',
+    'Приложение, готовое к реальной работе',
+    0,
+    `Docker и Docker Compose|Контейнеризация Spring Boot|Health checks и Spring Boot Actuator|Логирование и диагностика ошибок|Метрики и мониторинг|CI/CD через GitLab CI или GitHub Actions|Конфигурация для разных окружений|Кэширование и Redis|RabbitMQ: exchanges, queues, acknowledgements|Повторная обработка сообщений и идемпотентность|Монолитная и микросервисная архитектуры|Слоистая и Hexagonal Architecture|Базовые принципы DDD|API versioning и обратная совместимость|Практика: Docker Compose с приложением и PostgreSQL|Контроль: настроить CI/CD и развёртывание`,
+  ],
+  [
+    'Итоговый проект — Task Management System',
+    'Собери знания в собственный продукт',
+    0,
+    `Самостоятельно сформулировать требования|Спроектировать таблицы и связи PostgreSQL|Разработать архитектуру backend|CRUD пользователей и задач|Статусы, исполнители, комментарии|Фильтрация, поиск и пагинация|Авторизация и разграничение прав|Транзакции и обработка ошибок|Unit- и integration-тесты|Redis или RabbitMQ при необходимости|OpenAPI-документация|Запуск в Docker|Настройка CI/CD|README с архитектурой и инструкциями|Интеграция с React + TypeScript frontend|Самостоятельный рефакторинг|Публикация исходного кода на GitHub`,
+  ],
+  [
+    'Проверка готовности',
+    'Самостоятельность — главный результат',
+    0,
+    `Уверенно писать Java-код без постоянных подсказок|Объяснять внутреннее устройство Collections|Понимать работу памяти и JVM|Выявлять ошибки многопоточности|Проектировать реляционную базу данных|Объяснять жизненный цикл Spring Beans|Различать JPA и Hibernate, понимать SQL за ORM|Диагностировать медленные SQL-запросы|Разрабатывать тестируемые сервисы|Создавать безопасный REST API|Развёртывать и диагностировать приложение|Обосновывать архитектурные решения|Решать типовые задачи Java Core на собеседовании|Самостоятельно реализовать backend по техническому заданию`,
+  ],
+].map(([title, description, completed, topics], i) => ({
+  id: `stage-${i + 1}`,
+  title,
+  description,
+  completed,
+  topics: topics.split('|'),
+}))
