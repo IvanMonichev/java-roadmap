@@ -95,19 +95,6 @@ test('prioritize ongoing work over new exercises', () => {
   )
 })
 
-import { stagePrompt } from '../public/data/guide.js'
-
-test('lesson prompts follow progress and support manual topic selection', () => {
-  const { topics } = initialState()
-  const stage = stages[1]
-  assert.match(stagePrompt(stage, topics), /Тема текущего занятия: enum и record/)
-  topics['stage-2:12'] = true
-  assert.match(stagePrompt(stage, topics), /Тема текущего занятия: Композиция и агрегация/)
-  assert.match(stagePrompt(stage, topics, 'Инкапсуляция'), /Тема текущего занятия: Инкапсуляция/)
-  assert.match(stagePrompt(stages[0], topics), /Контрольная практика по всему этапу/)
-  for (const s of stages) assert.doesNotMatch(stagePrompt(s, topics), /undefined|ВСТАВИТЬ ТЕМУ/)
-})
-
 import { descriptions, sourceLink } from '../public/data/descriptions.js'
 
 test('each topic has a description and its optional sources resolve', () => {

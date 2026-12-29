@@ -12,37 +12,31 @@ export function Icon({ id }) {
     </svg>
   )
 }
-export function download(name, text, type = 'text/markdown') {
+function download(name, text, type) {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([text], { type }))
   a.download = name
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
-export function Copy({ text, label = 'Скопировать шаблон', iconOnly = false }) {
+export function CopyTitle({ title }) {
   const { message, modal } = App.useApp()
   async function copy() {
     try {
-      await navigator.clipboard.writeText(text)
-      message.success({ key: 'copy', content: 'Шаблон скопирован', duration: 1.5 })
+      await navigator.clipboard.writeText(title)
+      message.success({ key: 'copy', content: 'Название скопировано', duration: 1.5 })
     } catch {
       modal.info({
         title: 'Выдели текст и скопируй его вручную',
         width: 640,
-        content: <Input.TextArea rows={12} readOnly value={text} onFocus={(e) => e.target.select()} />,
+        content: <Input.TextArea autoSize readOnly value={title} onFocus={(e) => e.target.select()} />,
       })
     }
   }
-  if (iconOnly)
-    return (
-      <Tooltip title="Скопировать шаблон">
-        <Button type="text" aria-label={label} icon={<CopyOutlined />} onClick={copy} />
-      </Tooltip>
-    )
   return (
-    <Button type="primary" icon={<CopyOutlined />} onClick={copy}>
-      {label}
-    </Button>
+    <Tooltip title="Скопировать название">
+      <Button type="text" aria-label={'Скопировать название — ' + title} icon={<CopyOutlined />} onClick={copy} />
+    </Tooltip>
   )
 }
 export function Backup({ store, close, refresh }) {

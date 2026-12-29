@@ -3,7 +3,7 @@ import { Select, Input, Modal, Empty, Progress, Button } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import { tasks, groups, briefs } from '../../data/practice.js'
 import { counts } from '../state.js'
-import { Copy, pad, pct } from './shared.jsx'
+import { CopyTitle, pad, pct } from './shared.jsx'
 
 const options = [
   { value: 'todo', label: 'Не начато' },
@@ -101,7 +101,7 @@ export function Practice({ state, update }) {
       </section>
       {task && (
         <Modal
-          title={'№' + task.id + ' · ' + task.title}
+          title={<span>№{task.id} · {task.title} <CopyTitle title={task.title} /></span>}
           open
           onCancel={() => open(null)}
           width={700}
@@ -116,26 +116,7 @@ export function Practice({ state, update }) {
 }
 function Brief({ task }) {
   const b = briefs[task.id]
-  if (!b)
-    return (
-      <>
-        <p>{task.description}</p>
-        <p>Скопируй запрос в чат, чтобы получить подробное условие без решения.</p>
-        <Copy
-          text={
-            'Ты мой преподаватель Java 25. Подготовь ТЗ для задачи №' +
-            task.id +
-            ' «' +
-            task.title +
-            '». ' +
-            task.group +
-            '. ' +
-            task.description +
-            '. Укажи контекст, требования, входные данные, тестовые примеры, ожидаемые результаты и пограничные случаи. Не показывай решение. Дождись моего кода и проведи ревью.'
-          }
-        />
-      </>
-    )
+  if (!b) return <p>{task.description}</p>
   return (
     <>
       <p>

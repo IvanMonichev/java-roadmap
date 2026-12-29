@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Card, Progress, Button, Checkbox, Input, Select, Tag, Empty, Modal, Tooltip } from 'antd'
+import { Card, Progress, Button, Checkbox, Input, Select, Tag, Empty, Tooltip } from 'antd'
 import {
   ArrowRightOutlined,
   ArrowLeftOutlined,
@@ -17,14 +17,12 @@ import {
   CloudServerOutlined,
   ProjectOutlined,
   TrophyOutlined,
-  EyeOutlined,
   DownOutlined,
 } from '@ant-design/icons'
 import { counts, nextLesson, dateKey, weekOf } from '../state.js'
 import { stages } from '../../data/roadmap.js'
 import { descriptions, sourceLink } from '../../data/descriptions.js'
-import { stagePrompt } from '../../data/guide.js'
-import { Copy, Icon, pad, pct, Session, download } from './shared.jsx'
+import { CopyTitle, Icon, pad, pct, Session } from './shared.jsx'
 
 const symbols = [
   CoffeeOutlined,
@@ -211,9 +209,7 @@ export function Stage({ stage, state, update }) {
   const n = stages.indexOf(stage),
     done = completed(stage, state)
   const [expanded, setExpanded] = useState(null)
-  const [preview, setPreview] = useState(null)
   const [query, setQuery] = useState('')
-  const prompt = preview ? stagePrompt(stage, state.topics, preview) : ''
   const visible = stage.topics
     .map((title, i) => ({ title, key: stage.id + ':' + i }))
     .filter((t) => t.title.toLowerCase().includes(query.trim().toLowerCase()))
@@ -263,19 +259,7 @@ export function Stage({ stage, state, update }) {
                   <span>{title}</span>
                 </button>
                 <div className="topic-actions">
-                  <Copy
-                    text={stagePrompt(stage, state.topics, title)}
-                    iconOnly
-                    label={'Скопировать шаблон — ' + title}
-                  />
-                  <Tooltip title="Посмотреть шаблон">
-                    <Button
-                      type="text"
-                      aria-label={'Посмотреть шаблон — ' + title}
-                      icon={<EyeOutlined />}
-                      onClick={() => setPreview(title)}
-                    />
-                  </Tooltip>
+                  <CopyTitle title={title} />
                 </div>
               </div>
               <div id={panel} className="topic-description" hidden={!open}>
@@ -299,21 +283,6 @@ export function Stage({ stage, state, update }) {
         })}
         {!visible.length && <Empty description="Нет таких тем" />}
       </section>
-      <Modal
-        title={preview}
-        open={preview !== null}
-        onCancel={() => setPreview(null)}
-        width={720}
-        footer={[
-          <Button key="download" onClick={() => download(stage.id + '.md', prompt)}>
-            Скачать Markdown
-          </Button>,
-          <Copy key="copy" text={prompt} label="Скопировать" />,
-        ]}
-      >
-        <pre className="prompt-preview">{prompt}</pre>
-      </Modal>
-
       <div className="row pager">
         {n > 0 ? <a href={'#' + stages[n - 1].id}>← Этап {pad(n)}</a> : <span />}
         <a href={n < 11 ? '#' + stages[n + 1].id : '#practice'}>

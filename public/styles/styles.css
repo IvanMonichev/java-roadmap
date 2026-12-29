@@ -554,10 +554,6 @@ pre {
   border-radius: 12px;
   font-size: 13px;
 }
-.prompt-preview {
-  max-height: 420px;
-  overflow: auto;
-}
 .pager {
   margin-top: 24px;
 }
