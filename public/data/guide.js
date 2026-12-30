@@ -1,12 +1,9 @@
-export const rules = [
-  'Сначала изучить теорию',
-  'Написать несколько небольших примеров самостоятельно',
-  'Решить практические задачи без готового решения',
-  'Объяснить, как работает написанный код',
-  'Написать заметку в Obsidian своими словами',
-  'Повторить тему через несколько дней',
-  'Выполнить контрольную практику этапа',
-]
+export const studies = {
+  explanation: 'https://digitalcommons.memphis.edu/facpubs/3247/',
+  retrieval: 'https://pdf.poojaagarwal.com/Agarwal_etal_2021_EDPR.pdf',
+  spacing: 'https://pubmed.ncbi.nlm.nih.gov/16719566/',
+}
+
 export const resources = [
   ['Dev.java — изучение Java', 'https://dev.java/learn/'],
   ['Java API Documentation', 'https://docs.oracle.com/en/java/javase/25/docs/api/'],
